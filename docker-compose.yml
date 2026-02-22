@@ -16,6 +16,23 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smartdocs_ui
+    command: >
+      bash -c "pip install -r streamlit_app/requirements.txt && 
+               streamlit run streamlit_app/app.py --server.port=8501 --server.address=0.0.0.0"
+    ports:
+      - "8501:8501"
+    environment:
+      # Tell Streamlit how to reach the FastAPI backend inside the docker network
+      - API_URL=http://app:8000
+    depends_on:
+      - app
+    restart: unless-stopped
+
   db:
     image: pgvector/pgvector:pg16
     container_name: smartdocs_db
