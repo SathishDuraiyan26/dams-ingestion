@@ -1,0 +1,25 @@
+SmartDocs Sample Document
+==========================
+
+This document is a sample text file used for testing the SmartDocs AI Q&A system.
+
+Company: Genworx Technologies
+Contract Value: $250,000
+Start Date: January 1, 2026
+End Date: December 31, 2026
+Term: 12 months
+
+Parties:
+- Vendor: Genworx Technologies Ltd
+- Client: SmartDocs Innovations Inc
+
+Scope of Work:
+The vendor agrees to provide AI-powered document ingestion and analysis services.
+This includes PDF parsing, vector embedding, and LLM-based question answering.
+
+Payment Terms:
+Payments are due within 30 days of invoice. Late fees apply at 1.5% per month.
+Total contract value is $250,000 payable in quarterly installments of $62,500.
+
+Termination:
+Either party may terminate with 60 days written notice.

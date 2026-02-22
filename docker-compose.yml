@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: smartdocs_app
+    ports:
+      - "8000:8000"
+    environment:
+      # Use the docker network 'db' hostname to connect to the postgres container securely
+      - DATABASE_URL=postgresql+asyncpg://postgres:satz%402606@db:5432/smartdocs
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: smartdocs_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "satz@2606"
+      POSTGRES_DB: smartdocs
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d smartdocs" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata:

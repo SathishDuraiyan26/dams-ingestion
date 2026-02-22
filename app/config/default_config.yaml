@@ -1,0 +1,83 @@
+# app/config/default_config.yaml
+# ================================
+# Baseline configuration for the SmartDocs Phase 1 API.
+# All values here can be overridden by environment variables using
+# the APP__SECTION__KEY=value convention (double-underscore separator).
+#
+# Example override:
+#   APP__SERVER__PORT=9000   →  server.port = 9000
+#
+# Mirrors: dams-ingestion-dev/src/config/default_config.yaml
+
+# ── Application ───────────────────────────────────────────────────────────────
+app:
+  name: "SmartDocs"
+  version: "1.0.0"
+  phase: 1
+  environment: "development"   # development | staging | production
+
+# ── Server ────────────────────────────────────────────────────────────────────
+server:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true                 # auto-reload on code change (dev only)
+  log_level: "info"
+
+# ── Database ──────────────────────────────────────────────────────────────────
+# Phase 1: in-memory store (no real DB needed yet)
+# Phase 3+: replace with real PostgreSQL connection string
+database:
+  type: "in_memory"            # in_memory | postgresql
+  # postgresql settings (for Phase 3+):
+  # host: "localhost"
+  # port: 5432
+  # name: "smartdocs"
+  # user: "postgres"
+  # password: ""
+  # pool_size: 5
+  # max_overflow: 10
+
+# ── API Settings ──────────────────────────────────────────────────────────────
+api:
+  title: "SmartDocs API"
+  description: "Document Intelligence Platform — Learn by Building"
+  prefix: "/api/v1"            # will use in Phase 2+
+  docs_url: "/docs"
+  redoc_url: "/redoc"
+
+# ── Features (feature flags) ──────────────────────────────────────────────────
+# Mirrors dams-ingestion-dev features flags pattern
+features:
+  # Phase 2 features (enabled now):
+  llm_qa_enabled: true
+  document_upload_enabled: true
+  # Phase 3+ features (disabled for now):
+  vector_search_enabled: false
+
+# ── LLM Configuration (Phase 2) ───────────────────────────────────────────────
+llm:
+  # provider options: "openai" | "gemini" | "groq" | "ollama"
+  provider: "groq"
+  model: "gpt-4o-mini"                  # OpenAI model (used when provider=openai)
+  gemini_model: "gemini-2.0-flash-lite"   # Google Gemini model (lite = lower quota usage)
+  groq_model: "llama-3.3-70b-versatile" # Groq model
+  ollama_model: "llama3.2"              # Ollama model (used when provider=ollama)
+  ollama_base_url: "http://localhost:11434"
+  temperature: 0.0
+  max_tokens: 1024
+
+# ── Document Chunking (Phase 2) ───────────────────────────────────────────────
+chunking:
+  chunk_size: 1000               # characters per chunk
+  chunk_overlap: 200             # overlap between chunks (for context continuity)
+  top_k_chunks: 5                # how many chunks to send to the LLM as context
+
+# ── Document Upload (Phase 2) ─────────────────────────────────────────────────
+documents:
+  upload_dir: "/tmp/smartdocs_uploads"   # temp dir to save uploaded files
+  allowed_types:
+    - "application/pdf"
+    - "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    - "text/plain"
+  max_file_size_mb: 20
+

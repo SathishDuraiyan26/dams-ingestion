@@ -1,0 +1,8 @@
+1. You need to install the pgvector extension on your Mac:
+   brew install pgvector
+
+2. Then restart your PostgreSQL service:
+   brew services restart postgresql@17
+
+3. Then restart the app container:
+   docker restart smartdocs_app
