@@ -8,7 +8,7 @@ services:
       - "8000:8000"
     environment:
       # Use the docker network 'db' hostname to connect to the postgres container securely
-      - DATABASE_URL=postgresql+asyncpg://postgres:satz%402606@db:5432/smartdocs
+      - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:${POSTGRES_PORT}/${POSTGRES_DB}
     env_file:
       - .env
     depends_on:
@@ -23,9 +23,9 @@ services:
     container_name: smartdocs_ui
     command: >
       bash -c "pip install -r streamlit_app/requirements.txt && 
-               streamlit run streamlit_app/app.py --server.port=8501 --server.address=0.0.0.0"
+               streamlit run streamlit_app/app.py --server.port=${FRONTEND_PORT} --server.address=0.0.0.0"
     ports:
-      - "8501:8501"
+      - "${FRONTEND_PORT}:8501"
     environment:
       # Tell Streamlit how to reach the FastAPI backend inside the docker network
       - API_URL=http://app:8000
@@ -37,11 +37,11 @@ services:
     image: pgvector/pgvector:pg16
     container_name: smartdocs_db
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: "satz@2606"
-      POSTGRES_DB: smartdocs
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

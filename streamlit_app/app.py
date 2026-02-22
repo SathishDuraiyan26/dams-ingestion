@@ -27,7 +27,13 @@ def upload_document(file):
         st.success(f"Document '{file.name}' uploaded successfully!")
         return True
     except requests.exceptions.RequestException as e:
-        st.error(f"Error uploading document: {e}")
+        error_detail = str(e)
+        if e.response is not None:
+            try:
+                error_detail = e.response.json().get("detail", error_detail)
+            except ValueError:
+                pass
+        st.error(f"Error uploading document: {error_detail}")
         return False
 
 def ask_question(document_id, question):

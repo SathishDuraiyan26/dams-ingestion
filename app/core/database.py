@@ -6,12 +6,21 @@ SQLAlchemy asynchronous database engine with pgvector.
 import os
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 from sqlalchemy import text
+import urllib.parse
 from app.models.base import Base
 
 # Must import all models so Base.metadata.create_all discovers them
 import app.models.document
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+asyncpg://postgres:postgres@localhost:5432/smartdocs")
+user = os.getenv("POSTGRES_USER")
+password = os.getenv("POSTGRES_PASSWORD")
+host = os.getenv("POSTGRES_HOST")
+port = os.getenv("POSTGRES_PORT")
+db_name = os.getenv("POSTGRES_DB")
+
+# URL-encode the password to handle special characters like '@'
+encoded_password = urllib.parse.quote_plus(password)
+DATABASE_URL = os.getenv("DATABASE_URL", f"postgresql+asyncpg://{user}:{encoded_password}@{host}:{port}/{db_name}")
 
 engine = create_async_engine(DATABASE_URL, echo=False)
 
